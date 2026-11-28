@@ -29,16 +29,7 @@ data/
 *.bdf
 *.fif
 
-# ==============================
-# Model Checkpoints
-# ==============================
-models/
-*.pkl
-*.joblib
-*.pth
-*.pt
-*.h5
-*.keras
+
 
 # ==============================
 # Results and Generated Files
