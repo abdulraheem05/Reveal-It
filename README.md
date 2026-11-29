@@ -1,8 +1,6 @@
-# KeySonic — Acoustic Keystroke Recognition
-
 <div align="center">
 
-<img src="./docs/images/keysonic-logo.png" alt="KeySonic Logo" width="800">
+<img src="./docs/images/revealit-logo.png" alt="Reveal It Logo" width="800">
 
 <br><br>
 
@@ -19,7 +17,7 @@
 
 </div>
 
-KeySonic is a deep learning research project that explores keyboard sound recognition using audio signal processing and Convolutional Neural Networks (CNNs).
+Reveal It is a deep learning research project that explores keyboard sound recognition using audio signal processing and Convolutional Neural Networks (CNNs).
 
 The system analyses short audio recordings of individual keystrokes and predicts which character was pressed. It uses Mel spectrograms to represent keyboard sounds and trains separate CNN models for different keyboard platforms.
 
@@ -29,7 +27,6 @@ The project explores how audio preprocessing, automatic keystroke segmentation a
 
 **Best recorded test accuracy:** 90.56% — HP keyboard model.
 
-![Project Overview](./docs/images/project-overview.png)
 
 ## How it works
 
@@ -56,14 +53,12 @@ The project uses the **Multi-Keyboard Acoustic (MKA) Datasets**, published by Ka
 
 The dataset contains keyboard recordings from six platforms:
 
-| Platform | Description |
-|---|---|
-| HP | HP keyboard recordings |
-| Lenovo | Lenovo keyboard recordings |
-| Mac | Mac keyboard recordings |
-| MSI | MSI keyboard recordings |
-| Messenger | Messenger platform recordings |
-| Zoom | Zoom platform recordings |
+1. HP
+2. Lenovo
+3. MSI
+4. Mac
+5. Messenger
+6. Zoom
 
 The dataset provides raw recordings, segmented WAV files, feature matrices and metadata.
 
@@ -71,7 +66,6 @@ This project currently focuses on four platforms: HP, Lenovo, Mac and MSI.
 
 The classification task covers **36 character classes**: digits 0–9 and lowercase letters a–z.
 
-**Dataset source:** [Mendeley Data — MKA Datasets](https://data.mendeley.com/datasets/bpt2hvf8n3/4)
 
 ## Audio preprocessing and segmentation
 
@@ -95,10 +89,6 @@ The final segmentation configuration uses a 130 ms pre-onset window and a 300 ms
 
 The original recordings provide a relatively limited number of individual keystroke samples. Data augmentation was introduced to expose the model to variations of the same keypress.
 
-Two augmentation approaches are implemented.
-
-### 1. Offline waveform augmentation
-
 Each original training segment generates three additional audio variations:
 
 | Technique | Purpose |
@@ -109,22 +99,13 @@ Each original training segment generates three additional audio variations:
 
 This expands each original training segment into four WAV samples, including the original.
 
-### 2. Online spectrogram augmentation
-
-Additional transformations are applied dynamically during CNN training:
-
-- **Time shifting:** Moves spectrogram features along the time axis.
-- **Frequency masking:** Hides selected frequency bands.
-- **Time masking:** Hides selected time intervals.
-- **Gaussian noise:** Adds small variations to the spectrogram.
-
 These transformations encourage the CNN to recognise patterns that remain consistent despite small changes in timing, frequency information and recording conditions.
 
 ![Data Augmentation](./docs/images/data-augmentation.png)
 
 **Why augmentation matters:** Instead of repeatedly learning from identical audio representations, the model encounters variations of each keystroke. This is intended to reduce sensitivity to recording-specific characteristics and improve generalization.
 
-The current training experiments use both offline and online augmentation. A separate no-augmentation baseline and controlled ablation study are still needed to quantify their individual contributions to accuracy.
+
 
 ## Mel spectrogram extraction
 
@@ -181,8 +162,6 @@ Adaptive average pooling reduces the extracted feature maps to a fixed-size repr
 
 The final layer produces 36 output logits, representing the predicted scores for each character class.
 
-![CNN Architecture](./docs/images/cnn-architecture.png)
-
 ## Training and experiments
 
 Four independent models were trained, one for each keyboard platform.
@@ -217,8 +196,6 @@ The original segments are split before augmentation. Only training samples recei
 
 The best checkpoint is selected based on validation accuracy. Early stopping prevents unnecessary training when validation performance stops improving.
 
-![Training Curves](./docs/images/training-curves.png)
-
 ## Model evaluation
 
 The trained models are evaluated using Top-1, Top-3 and Top-5 accuracy, alongside classification reports and confusion matrices.
@@ -236,17 +213,8 @@ The trained models are evaluated using Top-1, Top-3 and Top-5 accuracy, alongsid
 
 **Top-3 and Top-5 accuracy** measure whether the correct character appears among the model's three or five highest-scoring predictions.
 
-The HP model achieved the strongest Top-1 performance, while the Mac model showed greater difficulty distinguishing certain character classes.
+The HP model achieved the strongest Top-1 performance, while the Mac model showed greater difficulty distinguishing certain character classes
 
-![Model Accuracy Comparison](./docs/images/model-accuracy-comparison.png)
-
-### Confusion matrices
-
-Confusion matrices help identify which characters the models frequently misclassify.
-
-They provide insight into similarities between keyboard acoustic patterns and highlight classes that may require further investigation.
-
-![Confusion Matrices](./docs/images/confusion-matrices.png)
 
 ## Saved models and ONNX conversion
 
@@ -283,8 +251,6 @@ The training notebooks also implement a separate `*_cnn_final.pt` checkpoint for
 - Mel spectrogram normalization mean and standard deviation.
 - Audio preprocessing configuration.
 - Test accuracy.
-
-These full checkpoint files are not included in the currently shared model folder.
 
 ### Future ONNX conversion
 
@@ -339,13 +305,9 @@ ONNX conversion is documented as a potential future deployment path; ONNX models
 
 This project is currently focused on research, model development and offline evaluation.
 
-A live keyboard-monitoring deployment has intentionally not been included.
-
 Keyboard audio can potentially expose sensitive information, including passwords and private communications. Collecting or analysing such recordings raises important privacy, consent, authorization and legal considerations.
 
 Any future practical implementation would require an explicitly authorized recording environment, informed consent, appropriate data handling and compliance with applicable privacy and cybersecurity laws.
-
-The availability of an ONNX conversion path does not imply authorization to deploy acoustic keystroke monitoring.
 
 ## Limitations and future work
 
@@ -357,31 +319,6 @@ The availability of an ONNX conversion path does not imply authorization to depl
 - Cross-platform keyboard recognition has not yet been evaluated.
 - Live inference and ONNX deployment remain future work.
 
-## Project structure
-
-```text
-KeySonic/
-│
-├── notebooks/
-│   ├── 01_audio_inspection.ipynb
-│   ├── 02_keystroke_segmentation.ipynb
-│   ├── 03_Mac_cnn.ipynb
-│   ├── 04_MSI_cnn.ipynb
-│   ├── 04_offline_segmentation_augmentation.ipynb
-│   ├── 05_Lenovo_cnn.ipynb
-│   └── 06_Hp_cnn.ipynb
-│
-├── models/
-│   ├── hp_cnn_best.pt
-│   ├── Lenovo_cnn_best.pt
-│   ├── Mac_cnn_best.pt
-│   └── MSI_cnn_best.pt
-│
-├── docs/
-│   └── images/
-│
-└── README.md
-```
 
 Raw recordings and processed datasets are not included in the repository.
 
@@ -391,13 +328,3 @@ Raw recordings and processed datasets are not included in the repository.
 - [PyTorch](https://pytorch.org/) — Deep learning framework.
 - [Librosa](https://librosa.org/) — Audio analysis and feature extraction.
 - [ONNX](https://onnx.ai/) — Neural network interoperability and model export.
-
----
-
-<div align="center">
-
-**KeySonic**
-
-*Exploring the acoustic signatures of keyboard keystrokes through deep learning.*
-
-</div>
