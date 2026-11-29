@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./docs/images/revealit-logo.png" alt="Reveal It Logo" width="800">
+<img src="./docs/images/revealit-logo.png" alt="Reveal It Logo" width="300">
 
-<br><br>
+<br>
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep_Learning-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -11,11 +11,9 @@
 [![ONNX](https://img.shields.io/badge/ONNX-Export_Ready-005CED.svg?logo=onnx&logoColor=white)](https://onnx.ai/)
 [![Research](https://img.shields.io/badge/Research-Acoustic_Security-00A86B.svg)]()
 
-<br>
-
-**An audio-based deep learning approach to identifying individual keyboard keystrokes.**
-
 </div>
+
+<br>
 
 Reveal It is a deep learning research project that explores keyboard sound recognition using audio signal processing and Convolutional Neural Networks (CNNs).
 
@@ -324,7 +322,7 @@ Raw recordings and processed datasets are not included in the repository.
 
 ## Acknowledgements
 
-- **Dataset:** [Multi-Keyboard Acoustic (MKA) Datasets](https://data.mendeley.com/datasets/bpt2hvf8n3/4) — Karwan Mahdi Rawf and Ayub Abdulrahman.
+- [Multi-Keyboard Acoustic (MKA) Datasets](https://data.mendeley.com/datasets/bpt2hvf8n3/4) — Karwan Mahdi Rawf and Ayub Abdulrahman.
 - [PyTorch](https://pytorch.org/) — Deep learning framework.
 - [Librosa](https://librosa.org/) — Audio analysis and feature extraction.
 - [ONNX](https://onnx.ai/) — Neural network interoperability and model export.
