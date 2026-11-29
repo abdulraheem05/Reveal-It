@@ -3,6 +3,7 @@
 <img src="./docs/images/revealit-logo.png" alt="Reveal It Logo" width="300">
 
 <br>
+<br>
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep_Learning-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
